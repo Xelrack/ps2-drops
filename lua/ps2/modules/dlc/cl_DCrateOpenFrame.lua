@@ -145,9 +145,21 @@ function PANEL:LoadIcons(items)
 			return itemOrInfo:preloadIcon()
 		else
 			local itemClass = itemOrInfo
-			local control = _G[itemClass:GetConfiguredIconControl()]
+
+			--print(itemClass)
+
+			local control
+			if itemClass.GetConfiguredIconControl then
+				control = _G[itemClass:GetConfiguredIconControl()]
+			else -- Fixes problem with points
+				control = _G["DPointshopMaterialIcon"]
+			end
 			if not control then
-				KLogf(2, "[WARNING] Pointshop 2 item class %s: Cannot find control %s in _G", itemClass.className, itemClass:GetConfiguredIconControl() or "<INVALID>")
+				if itemClass.GetConfiguredIconControl then
+					KLogf(2, "[WARNING] Pointshop 2 item class %s: Cannot find control %s in _G", itemClass.className, itemClass:GetConfiguredIconControl() or "<INVALID>")
+				else
+					KLogf(2, "[WARNING] Pointshop 2 item class %s: Cannot find control %s in _G", itemClass.className, "<INVALID>")
+				end
 				return
 			end
 
